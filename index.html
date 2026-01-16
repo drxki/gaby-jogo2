@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gaby e o Caos Mágico – Quiz</title>
+
+<style>
+body {
+  background: linear-gradient(#000428, #004e92);
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+img {
+  width: 200px;
+  border-radius: 18px;
+  margin: 10px 0;
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+button {
+  background: #ffcc00;
+  border: none;
+  padding: 12px 18px;
+  margin: 6px;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#pergunta {
+  font-size: 18px;
+  margin: 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🪄 Gaby e o Caos Mágico 🪄</h1>
+<h3>Quiz Supremo de Hogwarts</h3>
+
+<audio autoplay loop>
+  <source src="harry.mp3" type="audio/mpeg">
+</audio>
+
+<img src="gaby.png">
+
+<p id="pergunta">
+Preparada para 30 perguntas mágicas…<br>
+ou 30 chances de rir da própria resposta? 😂
+</p>
+
+<div id="botoes">
+  <button onclick="start()">✨ Começar Quiz</button>
+</div>
+
+<script>
+let atual = 0;
+let pontos = 0;
+
+const quiz = [
+{q:"Qual casa valoriza coragem?", a:["Sonserina","Corvinal","Grifinória","Lufa-Lufa"], c:2},
+{q:"Qual criatura guarda Gringotes?", a:["Dragão","Hipogrifo","Basilisco","Dementador"], c:0},
+{q:"Feitiço para desarmar?", a:["Lumos","Accio","Expelliarmus","Alohomora"], c:2},
+{q:"Diretor de Hogwarts?", a:["Snape","Dumbledore","Hagrid","Sirius"], c:1},
+{q:"Animal comum dos alunos?", a:["Gato","Coruja","Rato","Todos"], c:3},
+{q:"Espelho que mostra desejos?", a:["Ojesed","Mapa","Livro","Varinha"], c:0},
+{q:"Posição de Harry no Quadribol?", a:["Batedor","Goleiro","Apanhador","Artilheiro"], c:2},
+{q:"Guarda-chaves de Hogwarts?", a:["Filch","Hagrid","Snape","McGonagall"], c:1},
+{q:"Transporte para Hogwarts?", a:["Navio","Trem","Carruagem","Portal"], c:1},
+{q:"Funcionário ranzinza?", a:["Dobby","Hagrid","Filch","Lupin"], c:2},
+
+{q:"Casa da lealdade?", a:["Grifinória","Sonserina","Corvinal","Lufa-Lufa"], c:3},
+{q:"Feitiço de luz?", a:["Nox","Lumos","Accio","Flipendo"], c:1},
+{q:"Criatura que suga alegria?", a:["Trasgo","Dragão","Dementador","Elfo"], c:2},
+{q:"Mapa secreto?", a:["Livro","Mapa do Maroto","Espelho","Pedra"], c:1},
+{q:"Meio-gigante?", a:["Snape","Hagrid","Draco","Fred"], c:1},
+{q:"Professor de Poções?", a:["Flitwick","Snape","Lupin","Hagrid"], c:1},
+{q:"Quem fala com cobras?", a:["Harry","Ron","Hermione","Neville"], c:0},
+{q:"Casa da inteligência?", a:["Lufa-Lufa","Corvinal","Grifinória","Sonserina"], c:1},
+{q:"Objeto que escolhe o bruxo?", a:["Livro","Chapéu","Varinha","Capa"], c:2},
+{q:"Esporte bruxo?", a:["Duelo","Xadrez","Quadribol","Corrida"], c:2},
+
+{q:"Criatura metade águia?", a:["Hipogrifo","Fênix","Trasgo","Dragão"], c:0},
+{q:"Feitiço para abrir portas?", a:["Lumos","Alohomora","Accio","Protego"], c:1},
+{q:"Casa da ambição?", a:["Grifinória","Lufa-Lufa","Corvinal","Sonserina"], c:3},
+{q:"Guarda-floresta?", a:["Filch","Hagrid","Snape","Lupin"], c:1},
+{q:"Objeto que dá invisibilidade?", a:["Varinha","Capa","Mapa","Anel"], c:1},
+{q:"Fantasma da Grifinória?", a:["Nick Quase-Sem-Cabeça","Barão","Frei","Dama"], c:0},
+{q:"Feitiço de proteção?", a:["Expelliarmus","Protego","Accio","Nox"], c:1},
+{q:"Criatura que renasce?", a:["Dragão","Hipogrifo","Fênix","Trasgo"], c:2},
+{q:"Local das aulas?", a:["Gringotes","Hogsmeade","Hogwarts","Beco"], c:2},
+{q:"Maior arma da Gaby?", a:["Varinha","Magia","Inteligência","O riso 😂"], c:3}
+];
+
+function start() {
+  atual = 0;
+  pontos = 0;
+  mostrar();
+}
+
+function mostrar() {
+  if (atual >= quiz.length) {
+    final();
+    return;
+  }
+
+  document.getElementById("pergunta").innerHTML =
+  `Pergunta ${atual+1}/30<br><br>${quiz[atual].q}`;
+
+  let html = "";
+  quiz[atual].a.forEach((op, i) => {
+    html += `<button onclick="responder(${i})">${op}</button>`;
+  });
+
+  document.getElementById("botoes").innerHTML = html;
+}
+
+function responder(i) {
+  if (i === quiz[atual].c) {
+    pontos++;
+  }
+  atual++;
+  mostrar();
+}
+
+function final() {
+  document.getElementById("pergunta").innerHTML =
+  `✨ FINAL ✨<br><br>
+  Gaby, você acertou <b>${pontos}</b> de 30 perguntas! 😄<br><br>
+
+  Hogwarts sobreviveu…<br>
+  os feitiços nem tanto 😂🪄<br><br>
+
+  Seu riso é tão contagiante<br>
+  que até os professores esqueceram da aula<br>
+  e começaram a rir junto 😆✨<br><br>
+
+  💙 Mensagem especial 💙<br><br>
+  Nunca deixe de ser essa pessoa alegre,<br>
+  risonha e cheia de luz ✨<br>
+  Seu sorriso deixa o mundo mais leve<br>
+  e transforma qualquer caos em alegria 😄🪄<br><br>
+
+  Continue sendo você, Gaby.<br>
+  O mundo precisa desse riso lindo 💙`;
+
+  document.getElementById("botoes").innerHTML =
+  `<button onclick="start()">🔁 Jogar de novo</button>`;
+}
+</script>
+
+</body>
+</html>
